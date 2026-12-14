@@ -39,3 +39,64 @@ body {
   border-color: #4f9cf9;
   color: #fff;
 }
+
+#resumen h2 {
+  font: 600 18px system-ui, sans-serif;
+  color: #eee;
+  margin: 24px 0 12px;
+}
+
+#resumen table {
+  width: 100%;
+  max-width: 600px;
+  border-collapse: collapse;
+  font: 14px system-ui, sans-serif;
+  color: #ddd;
+  background: #2a2a2a;
+  border-radius: 10px;
+  overflow: hidden;              /* para que las esquinas redondeadas recorten la tabla */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+}
+
+#resumen caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: #999;
+}
+
+#resumen thead th {
+  background: #1e3a5f;
+  color: #fff;
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 14px;
+}
+
+#resumen tbody th,
+#resumen tbody td {
+  padding: 10px 14px;
+  border-top: 1px solid #3a3a3a;
+}
+
+#resumen tbody th {
+  font-weight: 500;
+  text-align: left;
+}
+
+/* columna de números alineada a la derecha */
+#resumen td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;   /* cifras del mismo ancho, quedan alineadas */
+}
+
+/* filas alternas y hover */
+#resumen tbody tr:nth-child(even) {
+  background: #303030;
+}
+
+#resumen tbody tr:hover {
+  background: #36475c;
+}

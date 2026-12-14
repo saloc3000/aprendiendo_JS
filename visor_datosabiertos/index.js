@@ -9,8 +9,7 @@
 //      === Consultas === 
 
 
-
-const query_dep="SELECT distinct dpto" //TODO: leer de carpeta'queries'
+const query_dep = "SELECT distinct case(dpto = 'BOGOTÁ, D.C.', 'BOGOTÁ', true, dpto) as dpto_norm" //TODO: leer de carpeta'queries'
 
 //      ===  datasets === 
 
@@ -58,10 +57,12 @@ return data
 
 const DEP = await loadData(query_dep,"Departamento")// cargo data de código departeamentos
 
+
 /// Construir map que sirve para construir un los elementos del selector (input), se deja bogotá activo por defecto
 const deps = DEP.map(function (departamento) {  
+  //console.log(Object.values(departamento))
   const name_dep = Object.values(departamento)[0];
-  if (name_dep === 'BOGOTÁ, D.C.') {
+  if (name_dep === 'BOGOTÁ') {
     return `<label><input type="checkbox" name="depto" value="${name_dep}" checked> ${name_dep}</label>`;
   }
   return `<label><input type="checkbox" name="depto" value="${name_dep}"> ${name_dep}</label>`;
@@ -84,11 +85,13 @@ document.body.append(contenedor_tabla)
 
 async function getDataPrecipitacion (){
   
-  const data_resumen=[]
-  const deps = [...document.querySelectorAll('input[name="depto"]:checked')].map( i => i.value) 
-  const deps_seleccionados = [...document.querySelectorAll('input[name="depto"]:checked')].map( i => `"${i.value}"`) // se crea un array con la lista de departamentos seleccionados
-  
-  const query=`SELECT *  WHERE fechaobservacion  >= '2026-11-13'and upper(departamento) in (${deps_seleccionados}) ` //se construye la query con los deptos seleccioandos
+  const data_resumen=[] // se crea un array vacio
+  const inputs_checked=[...document.querySelectorAll('input[name="depto"]:checked')] 
+  const deps = inputs_checked.map( i => i.value) // 1) Buscamos todos inputs con nombre depto que esten seleccionadados -> luego sus valores los convertimos arrays (Se traen los nombres de los departamentos seleccionados)
+  const deps_seleccionados = deps.map( i => `"${i}"`) 
+  console.log(deps_seleccionados)
+  // console.log(deps_seleccionados)  
+  const query=`SELECT *  WHERE fechaobservacion  >= '2026-11-13'and upper(departamento) in (${deps_seleccionados}) ` //se construye la query con los deptos seleccioandos ()
   
   
   const data= await loadData(query,"Precipitación")
@@ -96,11 +99,14 @@ async function getDataPrecipitacion (){
   for (const dep of deps) {
     // console.log(dep)
     const data_dep=data.filter(d =>(d.departamento.toUpperCase())=== dep)
-    const resumen={ 'nombre_departamento':dep,  'valor':data_dep.reduce((total,valorMunicipio)=> total+Number(valorMunicipio.valorobservado),0)} //TODO hacer como objeto(claramento esto es por practicar conceptos posiblemente la mejor manera es hacer la logica dentro de SQL o alguna libreria)
-    data_resumen.push(resumen)
+    const resumen={ 'nombre_departamento':dep,  'valor':Math.round(data_dep.reduce((total,valorMunicipio)=> total+Number(valorMunicipio.valorobservado),0))}
+    console.log(resumen) //TODO :hacer como objeto(claramento esto es por practicar conceptos posiblemente la mejor manera es hacer la logica dentro de SQL o alguna libreria)
+    data_resumen.push(resumen) // La api se demora en responder por la cantidad de datos... y la tabla se grafica lento. Lo mejor es hacer un gropby dede socrata y llenar la tabla con los totales, pero como la idea es hacer un map-reduce y afianzar conceptos no sé hizo asi. En una versión 2 se implementara  o en otra tabla
     // console.log(data_dep)
     console.log(`${dep} Total de precipitacion es:${resumen}`)
     }
+
+  
   
   
   // console.log(data_resumen)
