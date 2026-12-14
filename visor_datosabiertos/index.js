@@ -109,7 +109,7 @@ async function getDataPrecipitacion (){
   const deps_seleccionados = deps.map( i => `"${i}"`) 
   console.log(deps_seleccionados)
   // console.log(deps_seleccionados)  
-  const query=`SELECT *  WHERE fechaobservacion  >= '2026-11-13'and upper(departamento) in (${deps_seleccionados}) ` //se construye la query con los deptos seleccioandos ()
+  const query = `SELECT * WHERE fechaobservacion between '${dt_min.value}T00:00:00' and '${dt_max.value}T23:59:59' and upper(departamento) in (${deps_seleccionados})` //se construye la query con los deptos seleccioandos ()
   
   
   const data= await loadData(query,"Precipitación")
