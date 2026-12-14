@@ -77,8 +77,9 @@ document.body.append(div) // se añade al body
 
 const div_date= document.createElement("div")
 div_date.innerHTML=`<label>Fecha Inicial: <input type="date" value="2026-12-07" id="fecha_min"></label> <label>Fecha Final: <input type="date" value="2026-12-22" id="fecha_max"></label>`
-
+div_date.className = 'filtro-fechas'
 document.body.append(div_date)
+
 const dt_min=document.querySelector('#fecha_min')
 const dt_max=document.querySelector('#fecha_max')
 dt_min.addEventListener('change', ()=>{

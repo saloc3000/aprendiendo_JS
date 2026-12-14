@@ -100,3 +100,42 @@ body {
 #resumen tbody tr:hover {
   background: #36475c;
 }
+
+.filtro-fechas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.filtro-fechas label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #aaa;
+}
+
+.filtro-fechas input[type="date"] {
+  color-scheme: dark;          /* calendario e ícono en modo oscuro */
+  background: #2a2a2a;
+  color: #eee;
+  border: 1px solid #555;
+  border-radius: 999px;        /* píldora, como tus checkboxes */
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.filtro-fechas input[type="date"]:hover {
+  border-color: #888;
+}
+
+.filtro-fechas input[type="date"]:focus {
+  outline: none;
+  border-color: #4a7bd0;       /* el azul del encabezado de tu tabla */
+  box-shadow: 0 0 0 2px #4a7bd033;
+}
