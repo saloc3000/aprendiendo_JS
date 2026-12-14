@@ -3,7 +3,6 @@
 
 
 
-
 // 0) queries:
 
 //      === Consultas === 
@@ -74,6 +73,25 @@ div.id='deptos' //añadir identificador para darle estilo
 
 div.innerHTML=`<H1>Seleccione los Departamentos</H1><H2>${deps}</H2>` // se insertan los departamentos (por defecto esta activo bogotá)
 document.body.append(div) // se añade al body
+
+
+const div_date= document.createElement("div")
+div_date.innerHTML=`<label>Fecha Inicial: <input type="date" value="2026-12-07" id="fecha_min"></label> <label>Fecha Final: <input type="date" value="2026-12-22" id="fecha_max"></label>`
+
+document.body.append(div_date)
+const dt_min=document.querySelector('#fecha_min')
+const dt_max=document.querySelector('#fecha_max')
+dt_min.addEventListener('change', ()=>{
+  
+  dt_max.min=dt_min.value
+  dt_max.value=dt_min.value
+  
+
+})
+
+
+
+
 
 const contenedor_tabla=document.createElement("div")
 contenedor_tabla.id="resumen"
