@@ -1,132 +1,62 @@
+/* ---------- base y layout ---------- */
+* {
+  box-sizing: border-box;
+}
+
 body {
-    background:#202020; 
-    color:white;
-}
-/* contenedor: chips en filas que se acomodan solos */
-#deptos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* cada label se ve como una pastilla */
-#deptos label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border: 1px solid #555;
-  border-radius: 999px;
-  font: 14px system-ui, sans-serif;
-  color: #ddd;
-  cursor: pointer;
-  user-select: none;
-  transition: background .15s, border-color .15s;
-}
-
-#deptos label:hover {
-  border-color: #888;
-}
-
-/* color del checkbox nativo */
-#deptos input {
-  accent-color: #4f9cf9;
-}
-
-/* estilo del chip cuando su checkbox está marcado */
-#deptos label:has(input:checked) {
-  background: #1e3a5f;
-  border-color: #4f9cf9;
-  color: #fff;
-}
-
-#resumen h2 {
-  font: 600 18px system-ui, sans-serif;
+  max-width: None;
+  margin: 0 auto;
+  padding: 32px;
+  background: #181a1f;
   color: #eee;
-  margin: 24px 0 12px;
+  color-scheme: dark;                 /* scroll, checkboxes y calendario oscuros */
+  font-family: system-ui, sans-serif;
+  display: grid;
+  grid-template-columns: 320px 1fr;   /* filtros | resultados */
+  grid-template-rows: auto 1fr;
+  gap: 24px;
+  align-items: start;
 }
 
-#resumen table {
-  width: 100%;
-  max-width: 600px;
-  border-collapse: collapse;
-  font: 14px system-ui, sans-serif;
-  color: #ddd;
-  background: #2a2a2a;
-  border-radius: 10px;
-  overflow: hidden;              /* para que las esquinas redondeadas recorten la tabla */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+/* tarjetas */
+.filtro-fechas,
+#deptos,
+#resumen {
+  background: #22252c;
+  border: 1px solid #333842;
+  border-radius: 14px;
+  padding: 20px;
 }
 
-#resumen caption {
-  caption-side: top;
-  text-align: left;
-  padding: 0 0 8px;
-  font-size: 12px;
-  letter-spacing: .08em;
-  color: #999;
-}
-
-#resumen thead th {
-  background: #1e3a5f;
-  color: #fff;
-  font-weight: 600;
-  text-align: left;
-  padding: 10px 14px;
-}
-
-#resumen tbody th,
-#resumen tbody td {
-  padding: 10px 14px;
-  border-top: 1px solid #3a3a3a;
-}
-
-#resumen tbody th {
-  font-weight: 500;
-  text-align: left;
-}
-
-/* columna de números alineada a la derecha */
-#resumen td {
-  text-align: right;
-  font-variant-numeric: tabular-nums;   /* cifras del mismo ancho, quedan alineadas */
-}
-
-/* filas alternas y hover */
-#resumen tbody tr:nth-child(even) {
-  background: #303030;
-}
-
-#resumen tbody tr:hover {
-  background: #36475c;
-}
-
+/* ---------- fechas (izquierda, arriba) ---------- */
 .filtro-fechas {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin: 1rem 0;
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
 .filtro-fechas label {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  font-size: 0.75rem;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: .05em;
   color: #aaa;
 }
 
 .filtro-fechas input[type="date"] {
-  color-scheme: dark;          /* calendario e ícono en modo oscuro */
-  background: #2a2a2a;
+  width: 100%;
+  background: #2b2f38;
   color: #eee;
-  border: 1px solid #555;
-  border-radius: 999px;        /* píldora, como tus checkboxes */
-  padding: 0.4rem 0.9rem;
+  border: 1px solid #454b57;
+  border-radius: 8px;
+  padding: 8px 10px;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -136,6 +66,138 @@ body {
 
 .filtro-fechas input[type="date"]:focus {
   outline: none;
-  border-color: #4a7bd0;       /* el azul del encabezado de tu tabla */
-  box-shadow: 0 0 0 2px #4a7bd033;
+  border-color: #4f9cf9;
+  box-shadow: 0 0 0 2px #4f9cf933;
+}
+
+/* ---------- departamentos (izquierda, abajo) ---------- */
+#deptos {
+  grid-column: 1;
+  grid-row: 2;
+  max-height: calc(100vh - 190px);    /* scroll propio, no de la página */
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+#deptos h1 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* el h2 que envuelve los labels */
+#deptos h2 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+
+#deptos label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: 13px system-ui, sans-serif;
+  color: #ddd;
+  cursor: pointer;
+  user-select: none;
+  transition: background .15s, border-color .15s;
+}
+
+#deptos label:hover {
+  background: #2b2f38;
+}
+
+#deptos input {
+  flex-shrink: 0;
+  margin: 0;
+  accent-color: #4f9cf9;
+}
+
+#deptos label:has(input:checked) {
+  background: #1e3a5f;
+  border-color: #4f9cf9;
+  color: #fff;
+}
+
+/* ---------- resultados (derecha) ---------- */
+#resumen {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
+}
+
+#resumen h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+#resumen caption {
+  display: none;                      /* repetía el título */
+}
+
+#resumen table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  color: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#resumen th,
+#resumen td {
+  padding: 14px 18px;
+  text-align: left;
+}
+
+#resumen thead th {
+  background: #1e3a5f;
+  color: #fff;
+  font-weight: 600;
+}
+
+#resumen tbody th {
+  font-weight: 500;
+}
+
+/* columna de números: encabezado y cifras a la derecha */
+#resumen thead th:last-child,
+#resumen td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#resumen tbody tr {
+  border-top: 1px solid #333842;
+}
+
+#resumen tbody tr:nth-child(even) {
+  background: #282c34;
+}
+
+#resumen tbody tr:hover {
+  background: #36475c;
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 800px) {
+  body {
+    display: block;
+    padding: 16px;
+  }
+
+  .filtro-fechas,
+  #deptos,
+  #resumen {
+    margin-bottom: 16px;
+  }
+
+  #deptos {
+    max-height: 300px;
+  }
 }
