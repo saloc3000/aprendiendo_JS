@@ -4,10 +4,7 @@ import Chart from 'https://cdn.jsdelivr.net/npm/chart.js@4/auto/+esm'; //importa
 
 
 // Crear div para grafica
-const div_chart= document.createElement("div")
-div_chart.innerHTML="<canvas id='myChart'></canvas>"
 
-document.body.append(div_chart)
 
 
 // 0) queries:
@@ -101,11 +98,23 @@ dt_min.addEventListener('change', ()=>{
 let grafica; // se inicialia la variable grafico para que se pueda borrar//recrear
 
 
+const contenido = document.createElement("div")
+contenido.id = "contenido"
+
+
+
+
 const contenedor_tabla=document.createElement("div")
 contenedor_tabla.id="resumen"
 
-document.body.append(contenedor_tabla)
+// document.body.append(contenedor_tabla)
 
+const div_chart= document.createElement("div")
+div_chart.innerHTML="<canvas id='myChart'></canvas>"
+
+// document.body.append(div_chart)
+contenido.append(contenedor_tabla, div_chart)
+document.body.append(contenido)
 
 
 
@@ -187,6 +196,7 @@ async function getDataPrecipitacion (){
        }]
      },
      options: {
+      maintainAspectRatio: false,// para que respete las reglas de css
        scales: {
          y: {
            beginAtZero: true

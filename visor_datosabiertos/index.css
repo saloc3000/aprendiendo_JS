@@ -201,3 +201,23 @@ body {
     max-height: 300px;
   }
 }
+
+
+#contenido {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+#grafica {
+  position: relative;
+  height: 60vh;        /* 60% del alto de la ventana */
+  min-height: 400px;   /* para pantallas pequeñas */
+  background: #22252c;
+  border: 1px solid #333842;
+  border-radius: 14px;
+  padding: 20px;
+}
