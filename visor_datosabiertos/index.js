@@ -1,6 +1,13 @@
 /// Proyecto: Crear visualizador de datos abiertos en navegador:
+import Chart from 'https://cdn.jsdelivr.net/npm/chart.js@4/auto/+esm'; //importar desde la fuente la libreria para hacer charts
 
 
+
+// Crear div para grafica
+const div_chart= document.createElement("div")
+div_chart.innerHTML="<canvas id='myChart'></canvas>"
+
+document.body.append(div_chart)
 
 
 // 0) queries:
@@ -91,7 +98,7 @@ dt_min.addEventListener('change', ()=>{
 })
 
 
-
+let grafica; // se inicialia la variable grafico para que se pueda borrar//recrear
 
 
 const contenedor_tabla=document.createElement("div")
@@ -161,7 +168,33 @@ async function getDataPrecipitacion (){
   </table>
   
   ` 
-  
+ //  == Bloque Grafica ==
+ 
+ 
+ const ctx = document.getElementById('myChart');
+ const deps_labels = deps.map( i => `${i}`) 
+
+ grafica?.destroy(); // se destruye la grafica el ?. sirve para evitar el error cuando no esta crada
+ 
+ grafica =  new Chart(ctx, {
+     type: 'bar',
+     data: {
+       labels: deps_labels,
+       datasets: [{
+         label: '# Precipitación',
+         data: data_resumen.map(row => row.valor),
+         borderWidth: 1
+       }]
+     },
+     options: {
+       scales: {
+         y: {
+           beginAtZero: true
+         }
+       }
+     }
+   });
+ 
 
 
   
@@ -176,6 +209,7 @@ const data = await getDataPrecipitacion()
 // Se crea un eventListener para que implemenete los cambios en los departamentos seleccionados
 addEventListener('change', async () => {
     const   {data}= await getDataPrecipitacion()
+
         
 
 
@@ -196,5 +230,3 @@ addEventListener('change', async () => {
 
 
 
-
-//
