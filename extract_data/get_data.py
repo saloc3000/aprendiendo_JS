@@ -1,5 +1,4 @@
-# consumimos el historico por ejemplo hasta agosto 2026 -> y los cuatro meses más recientes, se actualzian para cada dataset. 
-
+# consumimos el historico por ejemplo hasta noviembre ->Luego actualizamos cada mes completo en cada corrida (cada 7 dias)
 
 
 # == Bloque Librerias ==
@@ -7,11 +6,14 @@ import requests as re
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
+import calendar
+import duckdb
 
 
 
 #== Parametros ==
 
+BASE = Path(__file__).parent
 dataset_dict={ #diccionario para los dataset
 
    
@@ -63,14 +65,17 @@ def get_data(URL:str='https://www.datos.gov.co/api/v3/views', method:str="export
     if method == "export":
         URL=f'{URL}/{id_dataset}/export.csv'
         print(URL)
-        response=re.post(url=URL, headers=HEADERS, json={'query':query})
-        print(response.status_code)
-        
-        
-        BASE = Path(__file__).parent
+        # response=re.post(url=URL, headers=HEADERS, json={'query':query})
+        # print(response.status_code)
         ruta = BASE / f"{dataset}.csv"
-        with open(ruta, "wb") as f:
-            f.write(response.content)
+        # with open(ruta, "wb") as f:
+        #     f.write(response.content)
+        with re.post(url=URL, headers=HEADERS, json={"query": query}, stream=True) as response:
+            print(response.status_code)
+            with open(ruta, "wb") as f: #usar oopción de stream debido a que estas consultas son más largas
+                for chunk in response.iter_content(chunk_size=1024 * 1024):
+                    f.write(chunk)
+        print(f"Guardado en {ruta}")
         
 
     else:
@@ -92,9 +97,26 @@ def get_data(URL:str='https://www.datos.gov.co/api/v3/views', method:str="export
 
     return "descarga terminada con éxito"
 
+def main ():
+    
+    month=datetime.now(ZoneInfo("America/Bogota")).month
+    year=datetime.now(ZoneInfo("America/Bogota")).year
+    days=calendar.monthrange(year, month)[1]
+    init_date=f"{year}-{month:02d}-01" #02d para que quede con dos digitos el mes siempre
+    #init_date="2026-12-22"
+    end_date=init_date
+    # end_date=f"{year}-{month}-{days}"
+    
+    print(init_date)
+    print(end_date)
 
-get_data(method="export",query=' select * WHERE fechaobservacion between "2026-12-01T00:00:00" and "2026-12-01T23:59:59" limit 100')
-    
-    
+
+    get_data(method="export",query=f' select * WHERE fechaobservacion between "{init_date}T00:00:00" and "{end_date}T23:59:59"')
+    file = (BASE / "Precipitación.csv").as_posix() ## para que no ocurran problemas con la ruta.
+    output = (BASE / "precipitacion.parquet").as_posix()
+    duckdb.sql(f"select * from '{BASE}\Precipitación.csv' limit 5").show()
+    duckdb.sql(f"COPY (select * from '{file}') TO '{output}' (FORMAT parquet)")
+
+main()
 
 
