@@ -9,7 +9,7 @@ from pathlib import Path
 import calendar
 import duckdb
 
-
+import os
 
 #== Parametros ==
 
@@ -58,7 +58,7 @@ def get_data(URL:str='https://www.datos.gov.co/api/v3/views', method:str="export
     
     HEADERS= {
     'Content-Type': 'application/json',
-    'X-App-Token': 'BHf4MfRsbHQPIesvanSRCDqJN'
+    'X-App-Token':  os.environ["SOCRATA_TOKEN"]
   }
    
     id_dataset=dataset_dict[dataset]
@@ -107,8 +107,7 @@ def main ():
     end_date=init_date
     # end_date=f"{year}-{month}-{days}"
     
-    print(init_date)
-    print(end_date)
+   
 
 
     #id=get_data(method="export",query=f' select * WHERE fechaobservacion between "{init_date}T00:00:00" and "{end_date}T23:59:59"')
