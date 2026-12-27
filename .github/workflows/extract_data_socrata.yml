@@ -1,12 +1,39 @@
-name: 📅 Schedule Workflow Dispatch
+name: 📅 Extraccion y guardado  de datos periodica
+
+# eventos que disparan el worflok " schedule y run manual"
 on:
   schedule:
   
     - cron: '*/5 * * * *' # every 5 minutes
   workflow_dispatch:
-jobs:
+#el workflow tiene permisos de escritura para poder guardar el parquet
+permissions:
+  contents: write
+jobs: #los pasos que se haran:
   Explore-GitHub-Actions:
     runs-on: ubuntu-latest
     steps:
+    #== bloque de inicializacion y configuración ==
+      - uses: actions/checkout@v7
       - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
-     
+      - name:  Set up Python 3.12
+        uses:  actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      #== Bloque para instalar librerias ==
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      
+      # uso del script
+      - name: run extract data
+        run: python extract_data/get_data.py
+        env:
+          SOCRATA_TOKEN: ${{ secrets.SOCRATA_TOKEN }} #uso de varaible de entorno para no exponer el token
+      # Bloque para que la maquina actulice los datos en el repo (es un proyecto personal si se quiere escalar buscar una base de datos analitica como BQ)
+      - name: Commit parquet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add extract_data/*.parquet
+          git diff --cached --quiet || git commit -m "Actualiza datos"
+          git push
