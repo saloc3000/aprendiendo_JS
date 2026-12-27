@@ -22,7 +22,7 @@ jobs: #los pasos que se haran:
           python-version: "3.12"
       #== Bloque para instalar librerias ==
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r extract_data/requirements.txt
       
       # uso del script
       - name: run extract data
