@@ -114,7 +114,7 @@ def main ():
     id=get_data(method="export",query=f' select *', init_date=init_date, end_date=end_date)
     file = (BASE / f"{id}.csv").as_posix() ## para que no ocurran problemas con la ruta.
     output = (BASE / f"{id}_{year}_{month}.parquet").as_posix()
-    duckdb.sql(f"select * from '{BASE}\{id}.csv' limit 5").show()
+    duckdb.sql(f"select * from '{file}' limit 5").show()
     duckdb.sql(f"COPY (select * from '{file}') TO '{output}' (FORMAT parquet)")
 
 main()
