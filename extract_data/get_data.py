@@ -67,7 +67,7 @@ def get_data(URL:str='https://www.datos.gov.co/api/v3/views', method:str="export
         print(URL)
         # response=re.post(url=URL, headers=HEADERS, json={'query':query})
         # print(response.status_code)
-        ruta = BASE / f"{dataset}.csv"
+        ruta = BASE / f"{id_dataset}.csv"
         # with open(ruta, "wb") as f:
         #     f.write(response.content)
         with re.post(url=URL, headers=HEADERS, json={"query": query}, stream=True) as response:
@@ -95,7 +95,7 @@ def get_data(URL:str='https://www.datos.gov.co/api/v3/views', method:str="export
    
 
 
-    return "descarga terminada con éxito"
+    return id_dataset
 
 def main ():
     
@@ -111,10 +111,11 @@ def main ():
     print(end_date)
 
 
-    get_data(method="export",query=f' select * WHERE fechaobservacion between "{init_date}T00:00:00" and "{end_date}T23:59:59"')
-    file = (BASE / "Precipitación.csv").as_posix() ## para que no ocurran problemas con la ruta.
-    output = (BASE / "precipitacion.parquet").as_posix()
-    duckdb.sql(f"select * from '{BASE}\Precipitación.csv' limit 5").show()
+    #id=get_data(method="export",query=f' select * WHERE fechaobservacion between "{init_date}T00:00:00" and "{end_date}T23:59:59"')
+    id=get_data(method="export",query=f' select *', init_date=init_date, end_date=end_date)
+    file = (BASE / f"{id}.csv").as_posix() ## para que no ocurran problemas con la ruta.
+    output = (BASE / f"{id}_{year}_{month}.parquet").as_posix()
+    duckdb.sql(f"select * from '{BASE}\{id}.csv' limit 5").show()
     duckdb.sql(f"COPY (select * from '{file}') TO '{output}' (FORMAT parquet)")
 
 main()
