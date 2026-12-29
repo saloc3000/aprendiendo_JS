@@ -103,9 +103,8 @@ def main ():
     year=datetime.now(ZoneInfo("America/Bogota")).year
     days=calendar.monthrange(year, month)[1]
     init_date=f"{year}-{month:02d}-01" #02d para que quede con dos digitos el mes siempre
-    #init_date="2026-12-22"
-    end_date=init_date
-    # end_date=f"{year}-{month}-{days}"
+    
+    end_date=f"{year}-{month}-{days}"
     
    
 
@@ -114,7 +113,7 @@ def main ():
     id=get_data(method="export",query=f' select *', init_date=init_date, end_date=end_date)
     file = (BASE / f"{id}.csv").as_posix() ## para que no ocurran problemas con la ruta.
     output = (BASE / f"{id}_{year}_{month}.parquet").as_posix()
-    duckdb.sql(f"select * from '{file}' limit 5").show()
+    #duckdb.sql(f"select * from '{file}' limit 5").show()
     duckdb.sql(f"COPY (select * from '{file}') TO '{output}' (FORMAT parquet)")
 
 main()
