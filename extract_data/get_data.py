@@ -59,6 +59,7 @@ def get_data(URL:str='https://www.datos.gov.co/api/v3/views', method:str="export
     HEADERS= {
     'Content-Type': 'application/json',
     'X-App-Token':  os.environ["SOCRATA_TOKEN"]
+     
   }
    
     id_dataset=dataset_dict[dataset]
@@ -103,8 +104,7 @@ def main ():
     year=datetime.now(ZoneInfo("America/Bogota")).year
     days=calendar.monthrange(year, month)[1]
     init_date=f"{year}-{month:02d}-01" #02d para que quede con dos digitos el mes siempre
-    
-    end_date=f"{year}-{month}-{days}"
+    end_date=f"{year}-{month}-{days}" #Ultimo dia del mes actual
     
    
 
@@ -113,8 +113,9 @@ def main ():
     id=get_data(method="export",query=f' select *', init_date=init_date, end_date=end_date)
     file = (BASE / f"{id}.csv").as_posix() ## para que no ocurran problemas con la ruta.
     output = (BASE / f"{id}_{year}_{month}.parquet").as_posix()
-    #duckdb.sql(f"select * from '{file}' limit 5").show()
-    duckdb.sql(f"COPY (select * from '{file}') TO '{output}' (FORMAT parquet)")
+    duckdb.sql(f"DESCRIBE    select  * from '{file}'").show() #lo dejo para poder hacer revisiones si se agrega una nueva columna o ver en que formato entran lso datos desde el log del workflow
+    duckdb.sql(f'''COPY (select * replace (strptime(FechaObservacion, '%Y %b %d %I:%M:%S %p') as FechaObservacion)
+               from '{file}') TO '{output}' (FORMAT parquet)''')
 
 main()
 
