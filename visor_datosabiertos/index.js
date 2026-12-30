@@ -1,10 +1,11 @@
 /// Proyecto: Crear visualizador de datos abiertos en navegador:
 import Chart from 'https://cdn.jsdelivr.net/npm/chart.js@4/auto/+esm'; //importar desde la fuente la libreria para hacer charts
 
+import { get_data } from './helpers.js';
+
 
 
 // Crear div para grafica
-
 
 
 // 0) queries:
@@ -124,17 +125,20 @@ async function getDataPrecipitacion (){
   const inputs_checked=[...document.querySelectorAll('input[name="depto"]:checked')] 
   const deps = inputs_checked.map( i => i.value) // 1) Buscamos todos inputs con nombre depto que esten seleccionadados -> luego sus valores los convertimos arrays (Se traen los nombres de los departamentos seleccionados)
   const deps_seleccionados = deps.map( i => `"${i}"`) 
-  console.log(deps_seleccionados)
+
   // console.log(deps_seleccionados)  
   const query = `SELECT * WHERE fechaobservacion between '${dt_min.value}T00:00:00' and '${dt_max.value}T23:59:59' and upper(departamento) in (${deps_seleccionados})` //se construye la query con los deptos seleccioandos ()
   
   
-  const data= await loadData(query,"Precipitación")
+  //const data= await loadData(query,"Precipitación")
+  const data= await get_data('s54a-sgyg_2026_12')
+
   
   for (const dep of deps) {
-    // console.log(dep)
-    const data_dep=data.filter(d =>(d.departamento.toUpperCase())=== dep)
-    const resumen={ 'nombre_departamento':dep,  'valor':Math.round(data_dep.reduce((total,valorMunicipio)=> total+Number(valorMunicipio.valorobservado),0))}
+   
+    const data_dep=data.filter(d =>((d.departamento ?? d.Departamento)?.toUpperCase())=== dep)
+    
+    const resumen={ 'nombre_departamento':dep,  'valor':Math.round(data_dep.reduce((total,valorMunicipio)=> total+Number((valorMunicipio.valorobservado?? valorMunicipio.ValorObservado ?? 0)),0))}
     console.log(resumen) //TODO :hacer como objeto(claramento esto es por practicar conceptos posiblemente la mejor manera es hacer la logica dentro de SQL o alguna libreria)
     data_resumen.push(resumen) // La api se demora en responder por la cantidad de datos... y la tabla se grafica lento. Lo mejor es hacer un gropby dede socrata y llenar la tabla con los totales, pero como la idea es hacer un map-reduce y afianzar conceptos no sé hizo asi. En una versión 2 se implementara  o en otra tabla
     // console.log(data_dep)

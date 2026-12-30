@@ -59,7 +59,7 @@ def get_data(URL:str='https://www.datos.gov.co/api/v3/views', method:str="export
     HEADERS= {
     'Content-Type': 'application/json',
     'X-App-Token':  os.environ["SOCRATA_TOKEN"]
-     
+   
   }
    
     id_dataset=dataset_dict[dataset]
@@ -104,6 +104,7 @@ def main ():
     year=datetime.now(ZoneInfo("America/Bogota")).year
     days=calendar.monthrange(year, month)[1]
     init_date=f"{year}-{month:02d}-01" #02d para que quede con dos digitos el mes siempre
+
     end_date=f"{year}-{month}-{days}" #Ultimo dia del mes actual
     
    
