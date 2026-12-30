@@ -33,38 +33,38 @@ const dataset_list={
 
 // === Funcion para consumir datos de la api de socrata ===
 
-async function loadData(QUERY="select * limit 1", dataset_name="Precipitación"){
+// async function loadData(QUERY="select * limit 1", dataset_name="Precipitación"){
 
-const id_dataset=dataset_list[dataset_name]   //busca el nombre del id
+// const id_dataset=dataset_list[dataset_name]   //busca el nombre del id
 
-const res = await fetch(`https://www.datos.gov.co/api/v3/views/${id_dataset}/query.json`, {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-    'X-App-Token': 'BHf4MfRsbHQPIesvanSRCDqJN'
-  },
-  body: JSON.stringify({
-    query: QUERY
-  })
-})
-
-
-const data= await res.json()
+// const res = await fetch(`https://www.datos.gov.co/api/v3/views/${id_dataset}/query.json`, {
+//   method: 'POST',
+//   headers: {
+//     'Content-Type': 'application/json',
+//     'X-App-Token': ''
+//   },
+//   body: JSON.stringify({
+//     query: QUERY
+//   })
+// })
 
 
-return data
-}
+// const data= await res.json()
+
+
+// return data
+// }
 
 
 
 //  === selectores ===
 
-const DEP = await loadData(query_dep,"Departamento")// cargo data de código departeamentos
-
+//const DEP = await loadData(query_dep,"Departamento")// cargo data de código departeamentos
+const DEP= await get_data('82di-kkh9')
 
 /// Construir map que sirve para construir un los elementos del selector (input), se deja bogotá activo por defecto
 const deps = DEP.map(function (departamento) {  
-  //console.log(Object.values(departamento))
+  console.log(Object.values(departamento))
   const name_dep = Object.values(departamento)[0];
   if (name_dep === 'BOGOTÁ') {
     return `<label><input type="checkbox" name="depto" value="${name_dep}" checked> ${name_dep}</label>`;

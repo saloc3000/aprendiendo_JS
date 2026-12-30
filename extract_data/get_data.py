@@ -110,12 +110,18 @@ def main ():
    
 
 
-    #id=get_data(method="export",query=f' select * WHERE fechaobservacion between "{init_date}T00:00:00" and "{end_date}T23:59:59"')
-    id=get_data(method="export",query=f' select *', init_date=init_date, end_date=end_date)
+    #TODO: Crear funcion para guardar todos los dataset
+    id=get_data(method="export",query=f' select *', init_date=init_date, end_date=end_date,dataset="Precipitación")
     file = (BASE / f"{id}.csv").as_posix() ## para que no ocurran problemas con la ruta.
     output = (BASE / f"{id}_{year}_{month}.parquet").as_posix()
     duckdb.sql(f"DESCRIBE    select  * from '{file}'").show() #lo dejo para poder hacer revisiones si se agrega una nueva columna o ver en que formato entran lso datos desde el log del workflow
     duckdb.sql(f'''COPY (select * replace (strptime(FechaObservacion, '%Y %b %d %I:%M:%S %p') as FechaObservacion)
+               from '{file}') TO '{output}' (FORMAT parquet)''')
+    id=get_data(method="export",query="SELECT distinct case(dpto = 'BOGOTÁ, D.C.', 'BOGOTÁ', true, dpto) as dpto_norm",dataset="Departamento")
+    file = (BASE / f"{id}.csv").as_posix() ## para que no ocurran problemas con la ruta.
+    output = (BASE / f"{id}.parquet").as_posix()
+    duckdb.sql(f"DESCRIBE    select  * from '{file}'").show() #lo dejo para poder hacer revisiones si se agrega una nueva columna o ver en que formato entran lso datos desde el log del workflow
+    duckdb.sql(f'''COPY (select * 
                from '{file}') TO '{output}' (FORMAT parquet)''')
 
 main()
